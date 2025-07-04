@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PharmaControl</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="chat-container">
+    <h1>PharmaControl 💊</h1>
+    <div class="chat-box" id="chat-box"></div>
+    <input type="text" id="message-input" placeholder="Escribe tu mensaje..." />
+    <button onclick="sendMessage()">Enviar</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("message-input");
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage(message, "user");
+      input.value = "";
+
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mensaje: message })
+      });
+
+      const data = await res.json();
+      addMessage(data.respuesta, "bot");
+    }
+
+    function addMessage(text, sender) {
+      const box = document.getElementById("chat-box");
+      const msg = document.createElement("div");
+      msg.className = "message " + sender;
+
+      if (text.includes("Descargar PDF")) {
+        const link = document.createElement("a");
+        link.href = text.match(/\(.*\.pdf\)/)[0].slice(1, -1);
+        link.target = "_blank";
+        link.textContent = "📥 Descargar reporte PDF";
+        msg.appendChild(link);
+      } else {
+        msg.textContent = (sender === "user" ? "Tú: " : "Bot: ") + text;
+      }
+
+      box.appendChild(msg);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>

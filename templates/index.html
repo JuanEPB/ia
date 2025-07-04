@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pharma AI Chat</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    #chatbox { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+    .mensaje { margin: 5px 0; }
+    .usuario { color: blue; }
+    .bot { color: green; }
+  </style>
+</head>
+<body>
+  <h2>Chat con Pharma AI</h2>
+  <div id="chatbox"></div>
+  <input type="text" id="mensajeInput" placeholder="Escribe un mensaje..." style="width: 80%">
+  <button onclick="enviarMensaje()">Enviar</button>
+
+  <script>
+    async function enviarMensaje() {
+      const input = document.getElementById("mensajeInput");
+      const mensaje = input.value.trim();
+      if (!mensaje) return;
+
+      mostrarMensaje("Tú", mensaje);
+      input.value = "";
+
+      try {
+        const res = await fetch("http://localhost:8000/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: mensaje })
+        });
+
+        const contentType = res.headers.get("content-type");
+
+        if (res.ok && contentType.includes("application/pdf")) {
+          const blob = await res.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "reporte_pharma.pdf";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+
+          mostrarMensaje("Pharma AI", "✅ Tu reporte PDF se ha descargado automáticamente.");
+        } else {
+          const data = await res.json();
+          mostrarMensaje("Pharma AI", data.respuesta || "Respuesta vacía.");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        mostrarMensaje("Pharma AI", "❌ Error al procesar tu mensaje.");
+      }
+    }
+
+    function mostrarMensaje(remitente, texto) {
+      const chatbox = document.getElementById("chatbox");
+      const div = document.createElement("div");
+      div.className = "mensaje " + (remitente === "Tú" ? "usuario" : "bot");
+      div.textContent = `${remitente}: ${texto || "sin respuesta"}`;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* Fondo general con gradiente animado y sutil textura */
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #e3f2fd 0%, #bbdefb 100%);
+    animation: bgMove 12s ease-in-out infinite alternate;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #1a237e;
+    letter-spacing: 0.01em;
+}
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Contenedor del chat con glassmorphism y sombra elegante */
+.chat-container {
+    animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    border: 1.5px solid #e3f2fd;
+    box-shadow: 0 12px 32px rgba(25, 118, 210, 0.10), 0 2px 8px rgba(33, 150, 243, 0.07);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    padding: 36px 32px 26px 32px;
+    max-width: 420px;
+    margin: 48px auto;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.chat-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #90caf9 0%, transparent 80%);
+    opacity: 0.10;
+    pointer-events: none;
+    z-index: 0;
+}
+.chat-container:hover {
+    box-shadow: 0 24px 56px rgba(25, 118, 210, 0.18), 0 6px 20px rgba(33, 150, 243, 0.10);
+    transform: translateY(-2px) scale(1.012);
+}
+
+/* Header profesional con branding */
+.header {
+    background: linear-gradient(90deg, #e3f2fd 60%, #bbdefb 100%);
+    border-bottom: 2px solid #90caf9;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 2px 12px rgba(33, 150, 243, 0.08);
+    position: relative;
+    z-index: 1;
+}
+.header h2 {
+    color: #0d47a1;
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1.2px;
+    text-shadow: 0 2px 12px #bbdefb, 0 1px 0 #fff;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+.logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #bbdefb 60%, #90caf9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(33, 150, 243, 0.13);
+    border: 2.5px solid #fff;
+}
+
+/* Chat box refinado */
+.chat-box {
+    scrollbar-width: thin;
+    scrollbar-color: #90caf9 #e3f2fd;
+    background: rgba(250, 253, 255, 0.96);
+    border-radius: 18px;
+    padding: 26px 18px;
+    min-height: 340px;
+    max-height: 440px;
+    overflow-y: auto;
+    box-shadow: 0 2px 12px rgba(33, 150, 243, 0.07);
+    position: relative;
+    z-index: 1;
+    font-size: 1.08rem;
+}
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+    background: #e3f2fd;
+    border-radius: 8px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: #90caf9;
+    border-radius: 8px;
+}
+
+/* Mensajes con efecto pop y sombra sutil */
+.message {
+    animation: messageAppear 0.4s;
+    background: linear-gradient(120deg, #e3f2fd 80%, #bbdefb 100%);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    padding: 16px 22px;
+    font-size: 1.13rem;
+    color: #1a237e;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.10), 0 1px 0 #fff;
+    transition: box-shadow 0.2s, filter 0.2s, transform 0.2s;
+    word-break: break-word;
+    position: relative;
+}
+.message:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 8px 24px rgba(33, 150, 243, 0.13);
+    transform: scale(1.02) translateY(-1px);
+}
+
+/* Input con efecto focus glow profesional */
+input[type="text"] {
+    border-radius: 12px;
+    border: 1.5px solid #bbdefb;
+    padding: 14px 18px;
+    background: #fafdff;
+    transition: box-shadow 0.2s, border 0.2s;
+    font-size: 1.09rem;
+    box-shadow: 0 1px 4px rgba(33, 150, 243, 0.05);
+    font-family: inherit;
+}
+input[type="text"]:focus {
+    box-shadow: 0 0 0 4px #90caf9, 0 0 16px rgba(25, 118, 210, 0.13);
+    border: 1.5px solid #2196f3;
+    outline: none;
+}
+
+/* Botones con animación y efecto 3D refinado */
+button, .extra-buttons button {
+    background: linear-gradient(90deg, #2196f3 60%, #64b5f6 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 26px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.10);
+    margin: 8px 0;
+    letter-spacing: 0.6px;
+    position: relative;
+    z-index: 1;
+    font-family: inherit;
+}
+button:hover, .extra-buttons button:hover {
+    background: linear-gradient(90deg, #1976d2 60%, #42a5f5 100%);
+    box-shadow: 0 8px 24px rgba(33, 150, 243, 0.15);
+    transform: scale(1.03) translateY(-1px);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+@keyframes messageAppear {
+    from { opacity: 0; transform: scale(0.95);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+/* Responsive avanzado para móviles */
+@media (max-width: 600px) {
+    .chat-container {
+        padding: 10px 0 6px 0;
+        height: 98vh;
+        min-width: unset;
+        max-width: 100vw;
+        margin: 0;
+        border-radius: 0;
+    }
+    .header {
+        padding: 10px 6px;
+        border-radius: 0;
+        gap: 8px;
+    }
+    .header h2 {
+        font-size: 1.1rem;
+    }
+    .logo {
+        width: 44px;
+        height: 44px;
+    }
+    .chat-box {
+        padding: 8px 2px;
+        font-size: 13px;
+        min-height: 160px;
+        max-height: 60vh;
+        border-radius: 8px;
+    }
+    .message {
+        padding: 7px 8px;
+        font-size: 0.93rem;
+        border-radius: 7px;
+    }
+    button, .extra-buttons button {
+        padding: 9px 8px;
+        font-size: 0.93rem;
+        border-radius: 7px;
+    }
+    input[type="text"] {
+        padding: 7px 8px;
+        font-size: 0.93rem;
+        border-radius: 7px;
+    }
+}
