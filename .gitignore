@@ -1,0 +1,28 @@
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Archivos de configuración y entorno
+.env
+.env.*
+
+# Archivos de logs
+*.log
+
+# Archivos de bases de datos locales
+*.sqlite3
+
+# Archivos de reporte y salida
+/static/reportes/
+*.pdf
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de migraciones de
