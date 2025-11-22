@@ -1,0 +1,17 @@
+[
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Bienvenido a **PharmaControl**!<br>Puedo ayudarte con:<br>💊 *Consultar existencias de medicamentos*<br>⚠️ *Ver medicamentos sin stock*<br>📑 *Generar reportes en PDF*<br>📦 *Listar proveedores*<br>👤 *Listar usuarios registrados*<br><br>👉 Ejemplo: escribe `reporte general` o `proveedores`.",
+    "fecha": "2025-11-15 03:58:53.608247"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "dame un reporte de medicamentos",
+    "fecha": "2025-11-15 03:59:09.503707"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "📑 **Reporte general generado exitosamente.**<br>📦 Incluye todos los medicamentos registrados.<br><br><a href='static/reportes\\reporte_reporte_general_de_medicamentos_20251115_035909.pdf' target='_blank' class='pdf-btn'>📥 Descargar Reporte</a>",
+    "fecha": "2025-11-15 03:59:09.747768"
+  }
+]

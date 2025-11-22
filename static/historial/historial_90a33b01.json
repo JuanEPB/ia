@@ -1,0 +1,37 @@
+[
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Bienvenido a **PharmaControl**!<br>Puedo ayudarte con:<br>💊 *Consultar existencias de medicamentos*<br>⚠️ *Ver medicamentos sin stock*<br>📑 *Generar reportes en PDF*<br>📦 *Listar proveedores*<br>👤 *Listar usuarios registrados*<br><br>👉 Ejemplo: escribe `reporte general` o `proveedores`.",
+    "fecha": "2025-11-03 22:27:14.560785"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "hola",
+    "fecha": "2025-11-03 22:27:29.915755"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "❌ No se pudo conectar con la API de medicamentos.",
+    "fecha": "2025-11-03 22:27:33.983943"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "hola",
+    "fecha": "2025-11-03 22:28:58.519824"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Hola! Soy tu asistente de **PharmaControl**.<br>Puedo ayudarte con:<br>💊 *Existencias de medicamentos*<br>⚠️ *Sin stock*<br>📑 *Reportes PDF*<br>📦 *Proveedores*<br>👤 *Usuarios*",
+    "fecha": "2025-11-03 22:28:59.615596"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "dime que medicamnetos tienen bajo stock",
+    "fecha": "2025-11-03 22:29:13.748682"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "💊 **Dime que medicamnetos tienen bajo stock**<br>📂 No se encontró en la base local, pero aquí tienes información general:<br><br>🧾 **Descripción generada por IA:**<br>Lamento, pero no puedo proporcionar información sobre medicamentos específicos en cuanto a su disponibilidad de stock. ¿Hay algo más en lo que pueda ayudarte en relación a farmacología o redacción médica? ¡Estoy aquí para ayudar!",
+    "fecha": "2025-11-03 22:29:16.021302"
+  }
+]

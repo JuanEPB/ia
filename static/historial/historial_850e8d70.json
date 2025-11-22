@@ -1,0 +1,17 @@
+[
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Bienvenido a **PharmaControl**!<br>Puedo ayudarte con:<br>💊 *Consultar existencias de medicamentos*<br>⚠️ *Ver medicamentos sin stock*<br>📑 *Generar reportes en PDF*<br>📦 *Listar proveedores*<br>👤 *Listar usuarios registrados*<br><br>👉 Ejemplo: escribe `reporte general` o `proveedores`.",
+    "fecha": "2025-11-15 03:48:38.969799"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "dame un reporte de medicamentos",
+    "fecha": "2025-11-15 03:48:57.212930"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "❌ No se pudo conectar con la API de medicamentos.",
+    "fecha": "2025-11-15 03:49:01.430351"
+  }
+]

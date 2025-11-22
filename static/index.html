@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PharmaControl</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f0f2f5;
+      color: #333;
+    }
+
+    /* ---------- Barra lateral ---------- */
+    .sidebar {
+      width: 270px;
+      background: #1e2a38;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1rem;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar h2 {
+      font-size: 1.3rem;
+      text-align: center;
+      margin: 0 0 1rem 0;
+    }
+
+    .btn-nuevo {
+      background: #007bff;
+      border: none;
+      color: #fff;
+      padding: 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-nuevo:hover {
+      background: #0056b3;
+    }
+
+    .sidebar h3 {
+      font-size: 1rem;
+      margin: 1rem 0 .8rem;
+      color: #ccc;
+    }
+
+    /* ---------- Historial como tarjetas ---------- */
+    .historial-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .historial-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      background: #243447;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .historial-card:hover {
+      background: #1e2a38;
+      transform: scale(1.02);
+    }
+
+    .historial-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .historial-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn-ver {
+      padding: 4px 8px;
+      background: #007bff;
+      color: #fff !important;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+    .btn-ver:hover {
+      background: #0056b3;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #ff6666;
+      transition: transform 0.2s;
+    }
+    .btn-delete:hover {
+      transform: scale(1.2);
+      color: #ff4d4d;
+    }
+
+    /* ---------- Contenedor del chat ---------- */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-left: 1px solid #ddd;
+    }
+
+    .header {
+      background: #1e2a38;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background: #f7f9fc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      margin: .6rem 0;
+      padding: .8rem 1rem;
+      border-radius: 15px;
+      max-width: 70%;
+      line-height: 1.5;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .user {
+      background: #007bff;
+      color: #fff;
+      margin-left: auto;
+      border-bottom-right-radius: 3px;
+    }
+
+    .bot {
+      background: #e9ecef;
+      color: #333;
+      margin-right: auto;
+      border-bottom-left-radius: 3px;
+    }
+
+    /* ---------- Botones PDF dentro del chat ---------- */
+    .pdf-btn {
+      display: inline-block;
+      margin-top: .4rem;
+      padding: .4rem .8rem;
+      background: #28a745;
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background .2s, transform .2s;
+    }
+    .pdf-btn:hover {
+      background: #218838;
+      transform: scale(1.05);
+    }
+
+    .actions {
+      display: flex;
+      padding: .8rem;
+      border-top: 1px solid #ddd;
+      background: #f4f6f9;
+    }
+
+    .actions input {
+      flex: 1;
+      padding: .8rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .actions button {
+      margin-left: .5rem;
+      padding: .8rem 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #007bff;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .actions button:hover {
+      background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra lateral -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">💊</div>
+    <h2>PharmaControl</h2>
+    <button class="btn-nuevo" id="btn-nuevo">➕ Nuevo Chat</button>
+    <h3>📑 Historiales</h3>
+    <div id="lista-historial" class="historial-list">
+      <p style="color:#aaa; font-size:.9rem;">Sin historiales guardados</p>
+    </div>
+  </aside>
+
+  <!-- Sección principal -->
+  <div class="main">
+    <div class="header">Asistente Virtual</div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="actions">
+      <input type="text" id="message-input" placeholder="Escribe tu mensaje..." autocomplete="off" />
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    let sessionId = null;
+
+    const input = document.getElementById("message-input");
+    const chatBox = document.getElementById("chat-box");
+    const btnNuevo = document.getElementById("btn-nuevo");
+
+    // ---------- Iniciar chat ----------
+    window.addEventListener("load", async () => {
+      await iniciarChat();
+      cargarHistoriales();
+    });
+
+    async function iniciarChat() {
+      const res = await fetch("/nuevo-chat", { method: "POST" });
+      const data = await res.json();
+      sessionId = data.session_id;
+      chatBox.innerHTML = "";
+      addMessage(data.saludo || "👋 ¡Nuevo chat iniciado! ¿En qué te ayudo hoy?", "bot");
+    }
+
+    btnNuevo.addEventListener("click", async () => {
+      await iniciarChat();
+      cargarHistoriales();
+    });
+
+    // ---------- Enviar mensaje ----------
+    async function sendMessage() {
+      const message = input.value.trim();
+      if (!message || !sessionId) return;
+
+      addMessage(message, "user");
+      input.value = "";
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: message, session_id: sessionId })
+        });
+
+        const data = await res.json();
+        addMessage(data.respuesta, "bot");
+        cargarHistoriales();
+      } catch (error) {
+        addMessage("❌ Error al enviar el mensaje: " + error.message, "bot");
+      }
+    }
+
+    // ---------- Mostrar mensajes (con soporte HTML del bot) ----------
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.className = "message " + sender;
+
+      if (sender === "bot") {
+        msg.innerHTML = "Bot: " + text; // ✅ renderiza HTML
+      } else {
+        msg.textContent = "Tú: " + text;
+      }
+
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // ---------- Historial como tarjetas ----------
+    async function cargarHistoriales() {
+      const res = await fetch("/historial/archivos");
+      const archivos = await res.json();
+      const cont = document.getElementById("lista-historial");
+      cont.innerHTML = "";
+
+      if (!archivos.length) {
+        cont.innerHTML = "<p style='color:#aaa; font-size:.9rem;'>Sin historiales guardados</p>";
+        return;
+      }
+
+      archivos.forEach(a => {
+        const card = document.createElement("div");
+        card.className = "historial-card";
+
+        const left = document.createElement("div");
+        left.className = "historial-info";
+        left.innerHTML = `📂 ${a.nombre.replace(".json","")}`;
+
+        const right = document.createElement("div");
+        right.className = "historial-actions";
+
+        const link = document.createElement("a");
+        link.href = a.archivo;
+        link.textContent = "👁 Ver";
+        link.target = "_blank";
+        link.className = "btn-ver";
+
+        const btn = document.createElement("button");
+        btn.textContent = "🗑";
+        btn.className = "btn-delete";
+        btn.onclick = async () => {
+          if (confirm(`¿Eliminar ${a.nombre}?`)) {
+            await fetch(`/historial/${a.nombre}`, { method: "DELETE" });
+            cargarHistoriales();
+          }
+        };
+
+        right.appendChild(link);
+        right.appendChild(btn);
+
+        card.appendChild(left);
+        card.appendChild(right);
+
+        cont.appendChild(card);
+      });
+    }
+
+    // Enter para enviar
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>

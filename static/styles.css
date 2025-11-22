@@ -1,0 +1,252 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  height: 100vh;
+  background: #f0f2f5;
+  color: #333;
+}
+v/* ----- Lista de historiales ----- */
+#lista-historial {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#lista-historial li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  margin-bottom: 0.4rem;
+  background: #f4f6fa;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#lista-historial li:hover {
+  background: #e6eefc;
+  transform: translateX(3px);
+}
+
+#lista-historial a {
+  text-decoration: none;
+  color: #1e2a38;
+  font-weight: 500;
+}
+
+#lista-historial a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+#lista-historial span {
+  margin-left: 10px;
+  cursor: pointer;
+  color: #cc0000;
+  font-size: 1rem;
+}
+
+#lista-historial span:hover {
+  color: #ff0000;
+}
+/* ----- Lista de historiales ----- */
+#lista-historial {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#lista-historial li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  margin-bottom: 0.4rem;
+  background: #f4f6fa;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#lista-historial li:hover {
+  background: #e6eefc;
+  transform: translateX(3px);
+}
+
+#lista-historial a {
+  text-decoration: none;
+  color: #1e2a38;
+  font-weight: 500;
+}
+
+#lista-historial a:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+#lista-historial span {
+  margin-left: 10px;
+  cursor: pointer;
+  color: #cc0000;
+  font-size: 1rem;
+}
+
+#lista-historial span:hover {
+  color: #ff0000;
+}
+
+/* ---------- Barra lateral ---------- */
+.sidebar {
+  width: 250px;
+  background: #1e2a38;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  transition: transform 0.3s ease;
+}
+
+.logo {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar h2 {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 0 1rem 0;
+}
+
+.btn-nuevo {
+  background: #007bff;
+  border: none;
+  color: #fff;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.btn-nuevo:hover {
+  background: #0056b3;
+}
+
+.sidebar h3 {
+  font-size: 1rem;
+  margin-bottom: .8rem;
+  color: #bbb;
+}
+
+#lista-historial {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#lista-historial li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem .6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+#lista-historial li:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+#lista-historial a {
+  color: #fff;
+  text-decoration: none;
+  flex: 1;
+}
+
+#lista-historial span {
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.empty {
+  color: #aaa;
+  font-size: .9rem;
+}
+
+/* ---------- Contenedor del chat ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #ddd;
+}
+
+.header {
+  background: #1e2a38;
+  color: #fff;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background: #f7f9fc;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  margin: .5rem 0;
+  padding: .7rem 1rem;
+  border-radius: 15px;
+  max-width: 75%;
+  line-height: 1.4;
+}
+
+.user {
+  background: #007bff;
+  color: #fff;
+  margin-left: auto;
+  border-bottom-right-radius: 3px;
+}
+
+.bot {
+  background: #e9ecef;
+  color: #333;
+  margin-right: auto;
+  border-bottom-left-radius: 3px;
+}
+
+.actions {
+  display: flex;
+  padding: .8rem;
+  border-top: 1px solid #ddd;
+  background: #f4f6f9;
+}
+
+.actions input {
+  flex: 1;
+  padding: .8rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.actions button {
+  margin-left: .5rem;
+  padding: .8rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}

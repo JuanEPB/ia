@@ -1,0 +1,27 @@
+[
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Bienvenido a **PharmaControl**!\n\nPuedo ayudarte con:\n💊 *Existencias de medicamentos*\n⚠️ *Medicamentos sin stock*\n📑 *Reportes en PDF*\n📦 *Proveedores registrados*\n👤 *Usuarios del sistema*\n\n👉 Ejemplo: escribe `existencias` o `reporte general`.",
+    "fecha": "2025-10-16 22:25:30.982165"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "hola",
+    "fecha": "2025-10-16 22:25:33.051997"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "👋 ¡Hola! Soy tu asistente de **PharmaControl**.\n\nPuedes pedirme:\n• 💊 `existencias`\n• ⚠️ `sin existencia`\n• 📑 `reporte general`\n• 📦 `proveedores`\n• 👤 `usuarios`",
+    "fecha": "2025-10-16 22:25:33.201842"
+  },
+  {
+    "rol": "usuario",
+    "mensaje": "reporte de    proveedores",
+    "fecha": "2025-10-16 22:25:44.034006"
+  },
+  {
+    "rol": "bot",
+    "mensaje": "❌ Error al consultar proveedores: 'latin-1' codec can't encode character '\\U0001f4e6' in position 169: ordinal not in range(256)",
+    "fecha": "2025-10-16 22:25:44.062646"
+  }
+]
